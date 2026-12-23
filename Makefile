@@ -4,11 +4,11 @@ setup:
 
 # Запуск MCP сервера STDIO
 mcp_stdio:
-	npx @modelcontextprotocol/inspector uv run --with fastmcp mcp-server.py
+	npx @modelcontextprotocol/inspector -e IS_STDIO=True uv run mcp-server.py
 
 # Запуск MCP сервера Streamable HTTP, необходимо выполнить две команды: mcp, inspector
 mcp:
-	uv run --with fastmcp --with requests --with starlette --with uvicorn mcp-server.py
+	IS_STDIO=False uv run mcp-server.py
 
 # Запуск MCP Inspector
 inspector:
@@ -16,5 +16,5 @@ inspector:
 
 # Запуск агента, который будет взаимодействовать с MCP сервером
 agent:
-	python main.py
+	uv run main.py
 	
